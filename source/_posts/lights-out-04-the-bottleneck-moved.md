@@ -24,9 +24,16 @@ In part 3 I confessed that the hard part of running Dobby was never the agent. I
 
 In 1984 Eliyahu Goldratt published *The Goal*, a business novel about a plant manager called Alex Rogo who has three months to save his factory. The most famous scene in it is not in the factory at all. It is a scout hike.
 
+<figure style="max-width:280px;margin:2rem auto;">
+  <img src="/images/the-goal-bookcover.jpg" alt="" style="width:100%;height:auto;border-radius:8px;">
+  <figcaption style="text-align:center;font-size:0.85rem;color:#6b7280;margin-top:1rem;"><em>The Goal</em> by Eliyahu M. Goldratt and Jeff Cox. A business novel about a factory, first published in 1984.</figcaption>
+</figure>
+
 Alex takes his son's troop on a hike and watches the line of boys stretch out over miles. The fast kids race ahead, the slow kids fall behind, and the troop as a whole moves exactly as fast as its slowest member, a heavy kid called Herbie with an overloaded backpack. Telling the fast kids to walk faster does nothing. It only stretches the line. What works is putting Herbie at the front, so the troop moves at his pace and stays together, and then taking the weight out of Herbie's backpack and spreading it over the others.
 
 That is the Theory of Constraints in one hike. The throughput of any system is set by a single constraint. Goldratt puts it bluntly: an hour lost at a bottleneck is an hour lost for the whole system, and an hour saved at a non-bottleneck is a mirage.
+
+This is not just a book on a shelf for me. Around 2004 Goldratt himself walked the floors of [Caesar Groep](https://www.caesar.nl), the company I work for, back when founder Hans van der Kooij was still at the helm. Twenty years later, parts of his philosophy are still woven into how Caesar is run. So when I say a forty year old book about a factory explains agentic coding, I am not reaching for an exotic reference. I am describing the water I swim in.
 
 For fifty years of software, Herbie was obvious. Herbie was writing code. Every tool, framework, IDE, methodology and hiring plan we built was a way of lightening that backpack. Agile ceremonies, story points, pair programming, ten-x engineers: all of it existed to protect the scarcest thing in the building, which was developer time at a keyboard.
 
@@ -55,62 +62,81 @@ That requires something boring: a timestamp on every state transition. Idea, ref
 Here is what the picture looks like for most teams I talk to right now.
 
 <figure style="max-width:760px;margin:2rem auto;">
-<svg viewBox="0 0 820 460" role="img" aria-labelledby="sdlcTitle sdlcDesc" style="width:100%;height:auto;display:block;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
-<title id="sdlcTitle">The development lifecycle as a chain: review is the constraint now, and fixing vulnerabilities jumps the queue.</title>
-<desc id="sdlcDesc">Eight stages in a loop. Intent and spec, build by agents, review, verification, release, operate and use, vulnerabilities, fix first, which feeds back to the top of the backlog. Build is no longer a constraint. Review is the constraint now. Intent and spec is the next constraint. Vulnerabilities and fixing them are a new constraint that takes priority over new work, driven by more code and a growing number of CVEs.</desc>
+<svg viewBox="0 0 820 500" role="img" aria-labelledby="sdlcTitle sdlcDesc" style="width:100%;height:auto;display:block;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
+<title id="sdlcTitle">The DevOps loop: review is the bottleneck now, intent and spec is next, and fixing vulnerabilities jumps the queue.</title>
+<desc id="sdlcDesc">An infinity loop with a Dev half and an Ops half. Dev: intent and spec, build by agents, review, verification. Ops: release, operate and use, vulnerabilities, fix first, which flows back into intent and spec at the top of the backlog. Build is no longer a constraint. A queue of pull requests waits in front of review, the bottleneck now. Intent and spec is the next bottleneck. Vulnerabilities and fixing them are a new bottleneck that takes priority over new work, driven by more code and a growing number of CVEs.</desc>
 <defs>
 <linearGradient id="sdlcPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17203a"/><stop offset="1" stop-color="#0d1428"/></linearGradient>
-<marker id="sdlcArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b97ae"/></marker>
 </defs>
-<rect x="20" y="20" width="780" height="420" rx="28" fill="url(#sdlcPanel)" stroke="#33406a" stroke-width="3"/>
-<text x="50" y="62" fill="#e6ebf5" font-size="17" font-weight="700">Review is the constraint now; fixing vulnerabilities jumps the queue</text>
+<rect x="20" y="20" width="780" height="460" rx="28" fill="url(#sdlcPanel)" stroke="#33406a" stroke-width="3"/>
+<text x="50" y="62" fill="#e6ebf5" font-size="17" font-weight="700">Review is the bottleneck now; fixing vulnerabilities jumps the queue</text>
 <g font-size="12" fill="#9aa6c4">
-<rect x="50" y="84" width="16" height="11" rx="3" fill="#1e3a8a" stroke="#6ea8fe" stroke-width="2"/><text x="74" y="94">the constraint now</text>
-<rect x="210" y="84" width="16" height="11" rx="3" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2"/><text x="234" y="94">new constraint, takes priority</text>
-<rect x="430" y="84" width="16" height="11" rx="3" fill="none" stroke="#5b6a96" stroke-width="1.5" stroke-dasharray="3 3"/><text x="454" y="94">no longer a constraint</text>
+<rect x="50" y="84" width="16" height="11" rx="3" fill="#1e3a8a" stroke="#6ea8fe" stroke-width="2"/><text x="74" y="94">bottleneck now</text>
+<rect x="190" y="84" width="16" height="11" rx="3" fill="#3d2e0f" stroke="#f5b942" stroke-width="2"/><text x="214" y="94">next bottleneck</text>
+<rect x="340" y="84" width="16" height="11" rx="3" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2"/><text x="364" y="94">new, jumps the queue</text>
+<rect x="520" y="84" width="16" height="11" rx="3" fill="none" stroke="#5b6a96" stroke-width="1.5" stroke-dasharray="3 3"/><text x="544" y="94">no longer a constraint</text>
 </g>
-<g fill="none" stroke="#8b97ae" stroke-width="1.5">
-<path d="M205 162H235" marker-end="url(#sdlcArrow)"/>
-<path d="M395 162H425" marker-end="url(#sdlcArrow)"/>
-<path d="M585 162H615" marker-end="url(#sdlcArrow)"/>
-<path d="M695 194V270" marker-end="url(#sdlcArrow)"/>
-<path d="M615 302H585" marker-end="url(#sdlcArrow)"/>
-<path d="M425 302H395" marker-end="url(#sdlcArrow)"/>
-<path d="M235 302H205" marker-end="url(#sdlcArrow)"/>
-<path d="M125 270V194" marker-end="url(#sdlcArrow)"/>
-<path d="M315 360V334" marker-end="url(#sdlcArrow)"/>
+<path d="M410 270C330 100 70 100 70 270C70 440 330 440 410 270C490 100 750 100 750 270C750 440 490 440 410 270Z" fill="none" stroke="#3a4a7a" stroke-width="6"/>
+<g fill="#c3cbe0">
+<polygon points="220,135.5 208,142.5 220,149.5"/>
+<polygon points="63,264 70,277 77,264"/>
+<polygon points="203,390.5 215,397.5 203,404.5"/>
+<polygon points="604,135.5 616,142.5 604,149.5"/>
+<polygon points="743,264 750,277 757,264"/>
+<polygon points="617,390.5 605,397.5 617,404.5"/>
 </g>
+<g font-size="22" font-weight="800" fill="#2c3a63" text-anchor="middle" letter-spacing="4">
+<text x="258" y="278">DEV</text>
+<text x="562" y="278">OPS</text>
+</g>
+<g fill="#1e3a8a" stroke="#6ea8fe" stroke-width="1.5">
+<rect x="84" y="250" width="24" height="9" rx="2"/>
+<rect x="84" y="262" width="24" height="9" rx="2"/>
+<rect x="84" y="274" width="24" height="9" rx="2"/>
+</g>
+<text x="116" y="270" fill="#9aa6c4" font-size="11">PR</text>
+<text x="116" y="283" fill="#9aa6c4" font-size="11">queue</text>
 <g text-anchor="middle">
-<rect x="45" y="130" width="160" height="64" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
-<text x="125" y="157" fill="#e6ebf5" font-size="14" font-weight="700">Intent and spec</text>
-<text x="125" y="178" fill="#9aa6c4" font-size="12">next constraint</text>
-<rect x="235" y="130" width="160" height="64" rx="10" fill="none" stroke="#5b6a96" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="315" y="157" fill="#e6ebf5" font-size="14" font-weight="700">Build (agents)</text>
-<text x="315" y="178" fill="#9aa6c4" font-size="12">no longer a constraint</text>
-<rect x="425" y="130" width="160" height="64" rx="10" fill="#1e3a8a" stroke="#6ea8fe" stroke-width="2.5"/>
-<text x="505" y="157" fill="#ffffff" font-size="14" font-weight="700">Review</text>
-<text x="505" y="178" fill="#dbe7ff" font-size="12">the constraint now</text>
-<rect x="615" y="130" width="160" height="64" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
-<text x="695" y="157" fill="#e6ebf5" font-size="14" font-weight="700">Verification</text>
-<text x="695" y="178" fill="#9aa6c4" font-size="12">becoming visible</text>
-<rect x="615" y="270" width="160" height="64" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
-<text x="695" y="297" fill="#e6ebf5" font-size="14" font-weight="700">Release</text>
-<text x="695" y="318" fill="#9aa6c4" font-size="12">next in line</text>
-<rect x="425" y="270" width="160" height="64" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
-<text x="505" y="297" fill="#e6ebf5" font-size="14" font-weight="700">Operate and use</text>
-<text x="505" y="318" fill="#9aa6c4" font-size="12">next in line</text>
-<rect x="235" y="270" width="160" height="64" rx="10" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2.5"/>
-<text x="315" y="297" fill="#ffffff" font-size="14" font-weight="700">Vulnerabilities</text>
-<text x="315" y="318" fill="#ffd6dc" font-size="12">new constraint</text>
-<rect x="45" y="270" width="160" height="64" rx="10" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2.5"/>
-<text x="125" y="297" fill="#ffffff" font-size="14" font-weight="700">Fix first</text>
-<text x="125" y="318" fill="#ffd6dc" font-size="12">ahead of new work</text>
-<text x="315" y="380" fill="#e6ebf5" font-size="12.5">More code = a bigger attack surface</text>
-<text x="315" y="400" fill="#9aa6c4" font-size="12">~50,000 CVEs in 2025, ~66,000 forecast for 2026</text>
+<rect x="228" y="137" width="146" height="52" rx="10" fill="#3d2e0f" stroke="#f5b942" stroke-width="2.5"/>
+<text x="301" y="159" fill="#ffffff" font-size="13.5" font-weight="700">Intent and spec</text>
+<text x="301" y="177" fill="#ffe7b0" font-size="11.5">next bottleneck</text>
+<rect x="55" y="137" width="146" height="52" rx="10" fill="#141c34" stroke="#5b6a96" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="128" y="159" fill="#e6ebf5" font-size="13.5" font-weight="700">Build (agents)</text>
+<text x="128" y="177" fill="#9aa6c4" font-size="11.5">no longer a constraint</text>
+<rect x="55" y="351" width="146" height="52" rx="10" fill="#1e3a8a" stroke="#6ea8fe" stroke-width="2.5"/>
+<text x="128" y="373" fill="#ffffff" font-size="13.5" font-weight="700">Review</text>
+<text x="128" y="391" fill="#dbe7ff" font-size="11.5">bottleneck now</text>
+<rect x="228" y="351" width="146" height="52" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
+<text x="301" y="373" fill="#e6ebf5" font-size="13.5" font-weight="700">Verification</text>
+<text x="301" y="391" fill="#9aa6c4" font-size="11.5">becoming visible</text>
+<rect x="446" y="137" width="146" height="52" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
+<text x="519" y="159" fill="#e6ebf5" font-size="13.5" font-weight="700">Release</text>
+<text x="519" y="177" fill="#9aa6c4" font-size="11.5">next in line</text>
+<rect x="619" y="137" width="146" height="52" rx="10" fill="#1d2848" stroke="#4a5784" stroke-width="1.5"/>
+<text x="692" y="159" fill="#e6ebf5" font-size="13.5" font-weight="700">Operate and use</text>
+<text x="692" y="177" fill="#9aa6c4" font-size="11.5">next in line</text>
+<rect x="619" y="351" width="146" height="52" rx="10" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2.5"/>
+<text x="692" y="373" fill="#ffffff" font-size="13.5" font-weight="700">Vulnerabilities</text>
+<text x="692" y="391" fill="#ffd6dc" font-size="11.5">new bottleneck</text>
+<rect x="446" y="351" width="146" height="52" rx="10" fill="#4a1d2a" stroke="#ff6b81" stroke-width="2.5"/>
+<text x="519" y="373" fill="#ffffff" font-size="13.5" font-weight="700">Fix first</text>
+<text x="519" y="391" fill="#ffd6dc" font-size="11.5">to top of backlog</text>
 </g>
-<text x="135" y="236" fill="#9aa6c4" font-size="12">top of the backlog</text>
+<g font-size="12" font-weight="800" text-anchor="middle">
+<circle cx="372" cy="139" r="9" fill="#f5b942"/><text x="372" y="143.5" fill="#17203a">!</text>
+<circle cx="199" cy="353" r="9" fill="#6ea8fe"/><text x="199" y="357.5" fill="#17203a">!</text>
+<circle cx="763" cy="353" r="9" fill="#ff6b81"/><text x="763" y="357.5" fill="#17203a">!</text>
+<circle cx="590" cy="353" r="9" fill="#ff6b81"/><text x="590" y="357.5" fill="#17203a">!</text>
+</g>
+<g font-size="12" text-anchor="middle">
+<text x="301" y="120" fill="#ffe7b0">One-line tickets, agents build the wrong thing</text>
+<text x="128" y="432" fill="#dbe7ff">PRs pile up,</text>
+<text x="128" y="449" fill="#9aa6c4">reviews get shallower</text>
+<text x="605" y="432" fill="#ffd6dc">More code = a bigger attack surface</text>
+<text x="605" y="449" fill="#9aa6c4">~50,000 CVEs in 2025, ~66,000 forecast for 2026</text>
+</g>
 </svg>
-<figcaption style="text-align:center;font-size:0.85rem;color:#6b7280;margin-top:1rem;">The lifecycle is a chain, not a list of departments. What surfaces in production comes back around and pushes new work out of the way.</figcaption>
+<figcaption style="text-align:center;font-size:0.85rem;color:#6b7280;margin-top:1rem;">The lifecycle is a loop, not a list of departments. Work queues up in front of the bottleneck, and what surfaces in production comes back around and pushes new work out of the way.</figcaption>
 </figure>
 
 And here is what to look for at each stage:
@@ -264,6 +290,9 @@ The lights are out. Something is running in the dark. Make sure it is not just f
 **Theory of Constraints**
 
 - Eliyahu M. Goldratt and Jeff Cox, *The Goal: A Process of Ongoing Improvement*, 1984 (the five focusing steps and Herbie's hike)
+- Goldratt Consulting, "Biography of Eli Goldratt": https://www.toc-goldratt.com/en/biography-of-eli-goldratt
+- Wikipedia, "Theory of constraints" (overview of the five focusing steps, Drum-Buffer-Rope and Critical Chain): https://en.wikipedia.org/wiki/Theory_of_constraints
+- Caesar Groep: https://www.caesar.nl, and Computable, "Spaas vervangt CEO-oprichter Van der Kooij bij Caesar", 3 November 2023 (founding and history of Caesar Groep): https://www.computable.nl/2023/11/03/spaas-vervangt-ceo-oprichter-van-der-kooij-bij-caesar
 
 **The vulnerability numbers**
 
