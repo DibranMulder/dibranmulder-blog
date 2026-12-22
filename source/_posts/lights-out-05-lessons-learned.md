@@ -1,6 +1,6 @@
 ---
 title: "Lights Out, part 5: the lessons learned from configuring a coding agent"
-date: 2026-09-10 09:00:00
+date: 2026-10-31 09:00:00
 tags:
  - AI
  - Agentic coding
