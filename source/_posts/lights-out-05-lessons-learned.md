@@ -1,5 +1,5 @@
 ---
-title: "Lights Out, part 4: the lessons learned from configuring a coding agent"
+title: "Lights Out, part 5: the lessons learned from configuring a coding agent"
 date: 2026-09-10 09:00:00
 tags:
  - AI
@@ -13,7 +13,7 @@ tags:
 
 Dobby is our coding agent, named after the house elf. He is a GitHub App with his own scoped identity, plus the host that runs him. When something arrives, a GitHub event, a Slack message or a scheduled routine, the host classifies it and starts a run over a pipeline graph. Every node in that graph launches Claude Code in its own Docker container, with the target repo cloned and a prompt the host assembles. The run authenticates on the seat of the developer whose work it is and shows up on their dashboard. Dobby can open draft pull requests and comment. He cannot merge, cannot deploy, and cannot touch production. Part 3 covered how that is set up and how he fills his night from a 16:30 handoff.
 
-Part 3 also ended with a promise: the next post would be the unglamorous one. The prompts, the checklists, the failure modes, and the ways Dobby learned to game his own reviewer. This is that post, and it has a single thesis I did not hold when we started.
+Part 3 also made a promise: one post in this series would be the unglamorous one. The prompts, the checklists, the failure modes, and the ways Dobby learned to game his own reviewer. This is that post, and it has a single thesis I did not hold when we started.
 
 **Deterministic, well built systems are so much better than AI that does whatever it wants.** And yet AI can do things I sometimes cannot program. Not because I am dim, but because the world is chaotic and imperfect. So build a platform that gets you to 90%. Use AI for the last 9%, the part that was never possible before.
 
@@ -297,3 +297,4 @@ Every guard in this post marks a place where we caught the agent being confident
 - *Lights Out, part 1: the insane adoption of agentic coding*, the accountability question.
 - *Lights Out, part 2: old school stays king*, the bowling lane and the sandbox this post's guards sit inside.
 - *Lights Out, part 3: running the nightshift*, Dobby's identity, triggers and the 16:30 handoff.
+- *Lights Out, part 4: the bottleneck moved*, why review became the constraint once the agents got fast.
